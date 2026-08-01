@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://b235nmky8wyr3"]
+
+[ext_resource type="PackedScene" uid="uid://cg8fuc3iwa3ev" path="res://scenes/platform/Platform.tscn" id="1_y8txn"]
+[ext_resource type="ArrayMesh" uid="uid://dqli301iun2v0" path="res://resources/BouncerMesh.tres" id="2_xyiir"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_os60a"]
+size = Vector3(3.13, 0.4, 3.17)
+
+[node name="platformBouncerMesh" instance=ExtResource("1_y8txn")]
+
+[node name="MeshInstance3D" parent="." index="0"]
+mesh = ExtResource("2_xyiir")
+
+[node name="CollisionShape3D" parent="." index="1"]
+shape = SubResource("BoxShape3D_os60a")

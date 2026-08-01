@@ -1,0 +1,64 @@
+[gd_scene load_steps=14 format=3 uid="uid://dubmuxbsk8wg7"]
+
+[ext_resource type="Script" uid="uid://bkh0vl50bo5kn" path="res://scenes/game/Game.gd" id="1_87uf6"]
+[ext_resource type="Texture2D" uid="uid://cyaumdq4b4w6c" path="res://assets/images/free_-_skybox_cliffside_0.hdr" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://nl3vxuvvibwl" path="res://scenes/player/Player.tscn" id="3_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://b4i5kym4diviu" path="res://scenes/spawner/Spawner.tscn" id="4_kelw5"]
+[ext_resource type="PackedScene" uid="uid://c8p2chbv6ou6r" path="res://scenes/camera/Playercam.tscn" id="5_lfrn8"]
+[ext_resource type="Script" uid="uid://7a7mpdwwtr2s" path="res://scenes/camera/Playercam.gd" id="6_5i0tg"]
+[ext_resource type="Script" uid="uid://bg0nkmve8d1q" path="res://scenes/game/gamrworld.gd" id="7_bdhmt"]
+[ext_resource type="AudioStream" uid="uid://bu5sd7x1fvabu" path="res://assets/sounds/Arroz Con Pollo.mp3" id="8_87uf6"]
+[ext_resource type="PackedScene" uid="uid://de0j33k4g4fx4" path="res://scenes/hud/Hud.tscn" id="9_2a8rs"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7h61r"]
+panorama = ExtResource("1_sul5r")
+
+[sub_resource type="Sky" id="Sky_sul5r"]
+sky_material = SubResource("PanoramaSkyMaterial_7h61r")
+
+[sub_resource type="Environment" id="Environment_7h61r"]
+background_mode = 2
+sky = SubResource("Sky_sul5r")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_5i0tg"]
+
+[node name="game" type="Node"]
+script = ExtResource("1_87uf6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7h61r")
+
+[node name="player" parent="." instance=ExtResource("3_0sr1o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.734271, 0)
+jump_force = 16.885
+
+[node name="Spawner" parent="." instance=ExtResource("4_kelw5")]
+
+[node name="playercam" parent="." instance=ExtResource("5_lfrn8")]
+transform = Transform3D(1, 0, 0, 0, 0.78215164, 0.6230881, 0, -0.6230881, 0.78215164, 0, 6.893, 4.944)
+script = ExtResource("6_5i0tg")
+buffer = Vector3(0, 7.093, 5.639)
+
+[node name="deathplane" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -70, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="deathplane"]
+shape = SubResource("WorldBoundaryShape3D_5i0tg")
+script = ExtResource("7_bdhmt")
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_87uf6")
+volume_db = -10.0
+autoplay = true
+
+[node name="HUD" parent="." instance=ExtResource("9_2a8rs")]
+
+[connection signal="new_platform_position" from="Spawner" to="playercam" method="_on_spawner_new_platform_position"]
+[connection signal="body_entered" from="deathplane" to="." method="_on_deathplane_body_entered"]

@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3 uid="uid://de0j33k4g4fx4"]
+
+[ext_resource type="LabelSettings" uid="uid://dur72q1p2py2s" path="res://resources/label_white.tres" id="1_bn3mh"]
+[ext_resource type="Script" uid="uid://ddins248rws30" path="res://scenes/hud/Hud.gd" id="1_o44a4"]
+
+[node name="HUD" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o44a4")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 73.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.065965004, 0.09431475, 0.30692583, 1)
+text = "Score
+ "
+label_settings = ExtResource("1_bn3mh")
+vertical_alignment = 1
+
+[node name="BestLabel" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "best : 000
+"
+label_settings = ExtResource("1_bn3mh")
+horizontal_alignment = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3764706, 0.019607844, 0.44705883, 0.7882353)
+
+[node name="gameoverlabel" type="Label" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER
+"
+label_settings = ExtResource("1_bn3mh")

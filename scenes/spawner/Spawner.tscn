@@ -1,0 +1,13 @@
+[gd_scene load_steps=6 format=3 uid="uid://b4i5kym4diviu"]
+
+[ext_resource type="Script" uid="uid://bedrc6noy0x81" path="res://scenes/spawner/Spawner.gd" id="1_5y6d2"]
+[ext_resource type="PackedScene" uid="uid://r7ub2j432hx7" path="res://scenes/platform/Platform3Layer.tscn" id="2_o7q4x"]
+[ext_resource type="PackedScene" uid="uid://ca7kk55kqfxhn" path="res://scenes/platform/PlatformBouncer.tscn" id="3_qits8"]
+[ext_resource type="PackedScene" uid="uid://b235nmky8wyr3" path="res://scenes/platform/PlatformBouncerMesh.tscn" id="4_qeswv"]
+[ext_resource type="PackedScene" uid="uid://qfpi73cy4uv7" path="res://scenes/platform/PlatformIsland.tscn" id="5_6aes1"]
+
+[node name="spawner" type="Node"]
+script = ExtResource("1_5y6d2")
+platform_scenes = Array[PackedScene]([ExtResource("2_o7q4x"), ExtResource("3_qits8"), ExtResource("4_qeswv"), ExtResource("5_6aes1")])
+
+[node name="platform3layer" parent="." instance=ExtResource("2_o7q4x")]

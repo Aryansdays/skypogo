@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://qfpi73cy4uv7"]
+
+[ext_resource type="PackedScene" uid="uid://cg8fuc3iwa3ev" path="res://scenes/platform/Platform.tscn" id="1_3p5rd"]
+[ext_resource type="ArrayMesh" uid="uid://cifkr58yqr6ek" path="res://resources/island_platform.tres" id="2_aduoq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sct60"]
+size = Vector3(3.13, 2.985, 3.17)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3p5rd"]
+height = 0.109313965
+radius = 1.331
+
+[node name="platformIsland" instance=ExtResource("1_3p5rd")]
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3658531, 0)
+mesh = ExtResource("2_aduoq")
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3658531, 0)
+shape = SubResource("BoxShape3D_sct60")
+
+[node name="CollisionShape3D" parent="player_detector" index="0"]
+shape = SubResource("CylinderShape3D_3p5rd")
